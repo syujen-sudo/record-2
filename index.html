@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>服務紀錄整理＋步驟卡</title>
+<style>
+:root{--bg:#fffaf3;--sf:#fff;--tx:#2b2b2b;--mu:#6b6b6b;--ac:#e8833a;--ai:#fff;--ln:#eadfce;--wb:#fdecea;--wt:#a1261b;--sel:#fff1e3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a17;--sf:#272320;--tx:#f1ece5;--mu:#b3aa9e;--ac:#f09a57;--ai:#1d1a17;--ln:#3c352f;--wb:#3a1f1c;--wt:#ffb4aa;--sel:#3a2d22}}
+:root[data-theme="dark"]{--bg:#1d1a17;--sf:#272320;--tx:#f1ece5;--mu:#b3aa9e;--ac:#f09a57;--ai:#1d1a17;--ln:#3c352f;--wb:#3a1f1c;--wt:#ffb4aa;--sel:#3a2d22}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 "Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;margin:.2em 0;color:var(--ac)}h2{font-size:1.15rem;margin:.6em 0}h3{font-size:1.05rem;margin:.2em 0 .4em}
+.sub,.muted{color:var(--mu);font-size:.95rem}.sub{margin-top:0}
+textarea,input{width:100%;box-sizing:border-box;min-height:84px;padding:12px;font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--ln);border-radius:10px;resize:vertical}
+button{font:inherit;cursor:pointer}
+#go{margin-top:8px;padding:10px 28px;background:var(--ac);color:var(--ai);border:0;border-radius:10px;font-weight:700}
+#chips{margin:10px 0;display:flex;flex-wrap:wrap;gap:8px}
+.eg{padding:4px 12px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:999px}
+.card,.match{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:14px 16px;margin:10px 0;box-sizing:border-box}
+.match{display:block;width:100%;text-align:left;color:var(--tx)}.match:hover{background:var(--sel)}
+.match small{display:block;color:var(--mu);margin-top:4px}.lv{float:right;color:var(--ac);font-size:.9rem}
+.chip{display:inline-block;margin-right:8px;padding:0 10px;border-radius:999px;background:var(--sel);color:var(--ac);font-size:.85rem;border:1px solid var(--ln)}
+.qtext{font-weight:700;margin:.3em 0 .6em}.btns{display:flex;flex-wrap:wrap;gap:8px}
+.ans{padding:8px 18px;border:1px solid var(--ac);background:var(--sf);color:var(--tx);border-radius:10px}.ans.on{background:var(--ac);color:var(--ai)}.ans.alt{border-style:dashed}
+.note{background:var(--sel);border-radius:10px;padding:10px 14px;margin:10px 0}
+details.card summary{cursor:pointer}
+.steps{white-space:pre-wrap;background:var(--sel);border-radius:8px;padding:10px 12px;margin:8px 0}
+.warn{background:var(--wb);color:var(--wt);border-radius:10px;padding:10px 14px;margin:10px 0}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.btn2{display:inline-block;padding:8px 18px;border:1px solid var(--ac);background:var(--sf);color:var(--ac);border-radius:10px;font-weight:700;text-decoration:none}
+.btn2:hover{background:var(--sel)}.hint{color:var(--mu);font-size:.9rem}
+[hidden]{display:none!important}
+label{display:block;margin:10px 0 4px;font-weight:700}.chk label{font-weight:400;margin:6px 0}
+.foot{color:var(--mu);font-size:.85rem;margin-top:28px}
+.tabs{display:flex;gap:6px;padding:8px 12px;background:var(--sf);border-bottom:1px solid var(--ln);position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+.tabs button{padding:8px 16px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:10px;font-weight:700}
+.tabs button.on{background:var(--ac);color:var(--ai);border-color:var(--ac)}
+#svcpane iframe{display:block;width:100%;height:calc(100vh - 62px);height:calc(100dvh - 62px);border:0}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}.hc{display:block;text-align:left;padding:16px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);color:var(--tx);font:inherit;cursor:pointer}.hc b{display:block;font-size:1.15rem;color:var(--ac);margin-bottom:6px}.hc span{color:var(--mu);font-size:.95rem}
+.tabs{flex-wrap:wrap}#cardpane main{max-width:900px}.sr{display:grid;grid-template-columns:28px 1fr;gap:6px;padding:10px;border:1px solid var(--ln);border-radius:10px;margin:8px 0;background:var(--sf)}.sr>*:not(b){grid-column:2}.ph img{max-width:160px;max-height:120px;display:block;margin-bottom:4px;border-radius:6px}
+.csm{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.csm button,.sr button{padding:6px 12px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:8px;font:inherit}.csm .p{background:var(--ac);color:var(--ai);border-color:var(--ac)}
+.fl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.fs{width:200px;text-align:center;border:2px solid #444;border-radius:10px;padding:8px;background:#fff;color:#000}.fs img,.pc img{max-width:100%;max-height:150px}.ie{height:120px;border:1px dashed #999}.ar{font-size:2rem;color:#444}.fs .n,.pc .n{font-weight:700}.fs .t{font-size:1.1rem}
+.pc{border:2px solid #444;border-radius:12px;padding:20px;margin:12px 0;text-align:center;background:#fff;color:#000}.pc img{max-height:380px}.pc .ie{height:300px}.pc .t{font-size:2rem;font-weight:700;margin:12px 0}.pc .gd{font-size:1.3rem}.pc .lv{margin-top:8px;font-size:1rem;color:#555}
+@media print{.tabs,#homepane,#dictpane,#svcpane,#cardui,.pbar{display:none!important}#printarea{display:block!important}.pc{page-break-after:always;border:none}}
+input[type=checkbox]{width:1.15em;height:1.15em;min-height:0;padding:0;margin:0;flex:none;accent-color:var(--ac)}.chk label{display:flex;align-items:center;gap:.5em}
+.tabs{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch}.tabs button{flex:none;min-height:44px;white-space:nowrap}input:not([type=checkbox]):not([type=file]){min-height:44px}#svcpane iframe{height:var(--ifh,calc(100dvh - 62px))}
+</style><meta name="theme-color" content="#e8833a"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="服務紀錄"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"></head><body><div class="tabs" id="topnav"><button data-k="home">首頁</button><button data-k="entry">新增紀錄</button><button data-k="ov">總覽</button><button data-k="sums">服務紀錄</button><button data-k="cards">步驟卡</button><button data-k="set">設定</button></div><div id="homepane"><main><h1>服務紀錄＋步驟卡</h1><p class="sub">請選擇你現在要做的事</p><div class="hgrid"><button class="hc" data-go="entry"><b>新增服務紀錄</b><span>用四個問題記錄今天的狀況。</span></button><button class="hc" data-go="ov"><b>整合服務紀錄</b><span>到總覽勾選紀錄，整理成一筆服務紀錄。</span></button><button class="hc" data-go="cards"><b>做步驟卡</b><span>把任務拆成步驟，貼上照片，列印成圖文卡。</span></button></div><p class="hint">手機使用：請用瀏覽器的「加入主畫面」安裝後再開啟；備份請到「設定」匯出。</p><p class="hint">第一次使用？請先到「設定」建立服務對象代號，並記得定期備份。</p></main></div><div id="cardpane" hidden><main id="cardui"></main><div id="printarea" hidden></div></div><div id="svcpane" hidden><iframe id="svcf" allow="web-share; clipboard-write" title="服務紀錄整理工具" srcdoc="<!DOCTYPE html>
+<html lang=&quot;zh-Hant&quot;><head><meta charset=&quot;utf-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;>
+<title>服務紀錄整理工具</title>
+<style>
+:root{--bg:#faf8f5;--card:#fff;--tx:#2b2622;--mu:#7a7168;--ac:#c9650a;--ac2:#fdeedd;--bd:#e4ddd3;--ok:#2f7d4f;--wn:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=&quot;light&quot;]){--bg:#1c1a18;--card:#262321;--tx:#efe9e2;--mu:#a39a90;--ac:#f0953a;--ac2:#3a2a1b;--bd:#3d3833;--ok:#6cc48c;--wn:#f2877f;color-scheme:dark}}
+:root[data-theme=&quot;dark&quot;]{--bg:#1c1a18;--card:#262321;--tx:#efe9e2;--mu:#a39a90;--ac:#f0953a;--ac2:#3a2a1b;--bd:#3d3833;--ok:#6cc48c;--wn:#f2877f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 &quot;Microsoft JhengHei&quot;,system-ui,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--bd);z-index:5;padding:8px 12px}
+h1{font-size:18px;margin:0 0 6px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{flex:1;min-width:76px}
+main{max-width:860px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:14px;color:var(--mu);margin:10px 0 3px}
+input,select,textarea,button{font:inherit;color:var(--tx)}
+input[type=text],input[type=date],select,textarea{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg)}
+textarea{min-height:90px;resize:vertical}
+button{padding:8px 14px;border:1px solid var(--bd);border-radius:8px;background:var(--card);cursor:pointer}
+button.p,nav button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:120px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bar button{flex:0 0 auto}
+.it{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--bd)}
+.it:last-child{border:0}
+.it input[type=checkbox]{margin-top:6px;width:18px;height:18px}
+.bd{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--ac2);color:var(--ac);margin-left:4px}
+.bd.ok{color:var(--ok)}.bd.wn{color:var(--wn)}
+.mu{color:var(--mu);font-size:14px}.wn{color:var(--wn)}
+pre{white-space:pre-wrap;margin:6px 0}
+.sg{background:var(--ac2);border-radius:8px;padding:8px 10px;font-size:14px;margin-top:6px}
+details{border-bottom:1px solid var(--bd);padding:4px 0}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 16px;border-radius:99px;display:none;z-index:9}
+</style></head><body>
+<header><h1>服務紀錄整理工具</h1>
+<nav id=&quot;nav&quot;><button data-t=&quot;entry&quot;>新增紀錄</button><button data-t=&quot;ov&quot;>總覽</button><button data-t=&quot;sums&quot;>服務紀錄</button><button data-t=&quot;set&quot;>設定</button></nav></header>
+<main>
+<section id=&quot;v-entry&quot;></section><section id=&quot;v-ov&quot; hidden></section><section id=&quot;v-sums&quot; hidden></section><section id=&quot;v-cmp&quot; hidden></section><section id=&quot;v-set&quot; hidden></section>
+</main><div id=&quot;toast&quot;></div>
+<script>
+const $=id=>document.getElementById(id);
+const E=s=>String(s==null?'':s).replace(/[&amp;<>&quot;]/g,c=>({'&amp;':'&amp;amp;','<':'&amp;lt;','>':'&amp;gt;','&quot;':'&amp;quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const today=()=>new Date().toLocaleDateString('sv');
+const G={'工作態度與責任':['主動工作(份內工作)','責任感','學習意願','工作配合度','遵守工作規則','接受工作變異'],
+'出勤與時間':['時間掌握與控制','準時上下班','不任意請假','工作速度'],
+'個人衛生與儀容':['衛生習慣','適當的穿著','儀容整飾(儀容整潔衛生)'],
+'人際與溝通':['與人合作','與同事良好互動(語言)','性別合宜之舉止','參與職場活動','溝通表達','了解及遵循指示'],
+'情緒與壓力':['承受壓力','合宜情緒/行為表現','對人的挫折忍受力'],
+'工作執行與安全':['獨自工作','遵循操作程序','原物料使用','工作品質','檢核能力','善後能力','專注度','問題解決能力','工作安全/意外傷害防範'],
+'體能與感知動作':['負重','移動平衡','體耐力','手眼協調','精細動作','區辨力']};
+const D={'遵循操作程序':'已知道工作流程,能依既定做法操作,不自行變更步驟','了解及遵循指示':'說明或指導時不易清楚、不理解,需多做描述或提供易讀說明','遵守工作規則':'遵從職場規範,而非操作流程的執行'};
+const K={'遵循操作程序':'流程,步驟,順序,自行更改,跳過,SOP','了解及遵循指示':'聽不懂,不清楚,不理解,重複說明,圖示,易讀,確認理解','遵守工作規則':'規定,規範,守則,違規,公約','準時上下班':'遲到,準時,打卡,早退','不任意請假':'請假,曠職,缺席','衛生習慣':'洗手,衛生,口罩,髮帽','適當的穿著':'穿著,制服,圍裙','專注度':'分心,專注,恍神','工作速度':'速度,太慢,效率,趕','與人合作':'合作,協助同事,分工','承受壓力':'壓力,緊張,忙碌','合宜情緒/行為表現':'情緒,生氣,哭,大叫','工作安全/意外傷害防範':'燙傷,受傷,刀,安全,烤箱,滑倒','溝通表達':'表達,回應,說明自己'};
+let db,dir=null,editId=null,sel=new Set(),C=null,ed=null;
+function init(){const p=[];for(const g in G)G[g].forEach(n=>p.push({name:n,group:g,desc:D[n]||'',kw:(K[n]||'').split(',').filter(Boolean)}));return{targets:[],records:[],sums:[],purposes:p,planSel:{}}}
+try{db=JSON.parse(localStorage.getItem('svcdb'))}catch(e){}
+if(!db||!db.records)db=init();
+if(!db.planSel)db.planSel={};
+function save(){try{localStorage.setItem('svcdb',JSON.stringify(db))}catch(e){}mirror()}
+function toast(t){const x=$('toast');x.textContent=t;x.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>x.style.display='none',2200)}
+const tn=id=>(db.targets.find(t=>t.id===id)||{name:'(已刪除)'}).name;
+const md=d=>d.slice(5).replace('-','/');
+function show(t){['entry','ov','sums','cmp','set'].forEach(x=>$('v-'+x).hidden=x!==t);
+document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+({entry:rEntry,ov:rOv,sums:rSums,cmp:rCmp,set:rSet})[t]();scrollTo(0,0)}
+$('nav').onclick=e=>{const t=e.target.dataset.t;if(t){if(t==='entry')editId=null;show(t)}};
+const tOpts=(v,all)=>(all?'<option value=&quot;&quot;>全部服務對象</option>':'<option value=&quot;&quot;>請選擇服務對象</option>')+db.targets.map(t=>`<option value=&quot;${t.id}&quot;${t.id===v?' selected':''}>${E(t.name)}</option>`).join('');
+const months=a=>[...new Set(a.map(x=>x.date.slice(0,7)))].sort().reverse();
+const mOpts=(a,v)=>'<option value=&quot;&quot;>全部月份</option>'+months(a).map(m=>`<option${m===v?' selected':''}>${m}</option>`).join('');
+/* 新增紀錄 */
+let lastT='';
+function rEntry(){const r=db.records.find(x=>x.id===editId)||{date:today(),tid:lastT,event:'',action:'',res:'',track:false,tnote:''};
+$('v-entry').innerHTML=`<div class=&quot;card&quot;><b>第一階段｜${editId?'編輯':'新增'}紀錄(工作人員填寫)</b>
+<label>日期</label><input type=&quot;date&quot; id=&quot;e-d&quot; value=&quot;${r.date}&quot;>
+<label>服務對象</label><select id=&quot;e-t&quot;>${tOpts(r.tid)}</select>${db.targets.length?'':'<div class=&quot;mu wn&quot;>請先到「設定」新增服務對象(使用代號或縮寫)。</div>'}
+<label>① 發生什麼事?</label><textarea id=&quot;e-ev&quot; placeholder=&quot;簡述當天發生的狀況&quot;>${E(r.event)}</textarea>
+<label>② 個案當時的表現如何?</label><textarea id=&quot;e-pf&quot; style=&quot;min-height:60px&quot; placeholder=&quot;當時看到的行為、情緒或表現&quot;>${E(r.perf||'')}</textarea>
+<label>③ 我做了什麼?</label><textarea id=&quot;e-ac&quot; placeholder=&quot;提供的策略或做法,條列即可&quot;>${E(r.action)}</textarea>
+<label>④ 個案有什麼反應?</label><textarea id=&quot;e-rs&quot; style=&quot;min-height:60px&quot; placeholder=&quot;個案對談話或處遇的反應&quot;>${E(r.res||'')}</textarea>
+<label>後續是否需要追蹤?</label><select id=&quot;e-tr&quot; onchange=&quot;$('e-tw').hidden=this.value!=='1'&quot;><option value=&quot;0&quot;${r.track?'':' selected'}>不需要追蹤</option><option value=&quot;1&quot;${r.track?' selected':''}>需要追蹤</option></select>
+<div id=&quot;e-tw&quot;${r.track?'':' hidden'}><label>要追蹤什麼?(追蹤的重點與時間)</label><textarea id=&quot;e-tn&quot; style=&quot;min-height:60px&quot;>${E(r.tnote)}</textarea></div>
+${efBar()}
+<div class=&quot;bar&quot;><button class=&quot;p&quot; onclick=&quot;saveRec(false)&quot;>儲存</button>${editId?'<button onclick=&quot;editId=null;show(\'entry\')&quot;>取消編輯</button>':'<button onclick=&quot;saveRec(true)&quot;>儲存並新增下一筆</button>'}</div></div>`}
+function saveRec(next){const tid=$('e-t').value,ev=$('e-ev').value.trim(),ac=$('e-ac').value.trim(),tr=$('e-tr').value==='1',pf=$('e-pf').value.trim(),tnote=$('e-tn').value.trim(),rsv=$('e-rs').value.trim();
+if(!tid)return toast('請選擇服務對象');if(!ev&amp;&amp;!pf&amp;&amp;!ac&amp;&amp;!rsv)return toast('請至少填寫一項內容');
+const o={date:$('e-d').value||today(),tid,event:ev,perf:pf,action:ac,res:rsv,track:tr,tnote:tr?tnote:''},now=Date.now();
+if(editId){Object.assign(db.records.find(x=>x.id===editId),o,{updated:now});editId=null}else db.records.push({id:uid(),created:now,updated:now,...o});
+lastT=tid;save();toast('已儲存');next||editId===null&amp;&amp;0;show(next?'entry':'ov')}
+/* 總覽 */
+const F={m:'',t:'',s:'',tr:false};
+function rOv(){const sc=id=>db.sums.filter(s=>s.src.includes(id));
+let l=db.records.filter(r=>(!F.m||r.date.startsWith(F.m))&amp;&amp;(!F.t||r.tid===F.t)&amp;&amp;(!F.tr||r.track)&amp;&amp;(!F.s||(F.s==='y')===(sc(r.id).length>0))).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
+const ids=[...sel].filter(i=>db.records.some(r=>r.id===i)),ts=new Set(ids.map(i=>db.records.find(r=>r.id===i).tid)),bad=ts.size>1;
+$('v-ov').innerHTML=`${draftBanner()}<div class=&quot;card&quot;><div class=&quot;row&quot;><select onchange=&quot;F.m=this.value;rOv()&quot;>${mOpts(db.records,F.m)}</select><select onchange=&quot;F.t=this.value;rOv()&quot;>${tOpts(F.t,1)}</select>
+<select onchange=&quot;F.s=this.value;rOv()&quot;><option value=&quot;&quot;>全部狀態</option><option value=&quot;n&quot;${F.s==='n'?' selected':''}>未彙整</option><option value=&quot;y&quot;${F.s==='y'?' selected':''}>已彙整</option></select>
+<label style=&quot;margin:0&quot;><input type=&quot;checkbox&quot;${F.tr?' checked':''} onchange=&quot;F.tr=this.checked;rOv()&quot;> 只看需追蹤</label></div></div>
+<div class=&quot;card&quot;>${l.length?l.map(r=>{const n=sc(r.id).length;return`<div class=&quot;it&quot;><input type=&quot;checkbox&quot;${sel.has(r.id)?' checked':''} onchange=&quot;tog('${r.id}',this.checked)&quot;><div style=&quot;flex:1;min-width:0&quot;>
+<div><b>${r.date.replace(/-/g,'/')}</b> ${E(tn(r.tid))}${n?`<span class=&quot;bd ok&quot;>已彙整×${n}</span>`:'<span class=&quot;bd&quot;>未彙整</span>'}${r.track?'<span class=&quot;bd wn&quot;>需追蹤</span>':''}</div>
+<div class=&quot;mu&quot;>${E((r.event||r.action).slice(0,60))}${(r.event||r.action).length>60?'…':''}</div>
+<details><summary class=&quot;mu&quot;>展開</summary><pre><b>發生:</b> ${E(r.event)}${r.perf?'\n<b>表現:</b> '+E(r.perf):''}\n<b>處遇:</b> ${E(r.action)}${r.res?'\n<b>反應:</b> '+E(r.res):''}${r.track?'\n<b>追蹤:</b> '+E(r.tnote||'(未填說明)'):''}</pre>
+${n?`<div class=&quot;mu&quot;>彙整於:${sc(r.id).map(s=>md(s.date)+'的服務紀錄').join('、')}</div>`:''}
+<div class=&quot;bar&quot; style=&quot;margin:6px 0&quot;><button onclick=&quot;editId='${r.id}';show('entry')&quot;>編輯</button><button id=&quot;d-${r.id}&quot; onclick=&quot;delRec('${r.id}')&quot;>刪除</button></div></details></div></div>`}).join(''):'<div class=&quot;mu&quot;>沒有符合條件的紀錄。</div>'}</div>
+<div class=&quot;card row&quot;><span>已選 ${ids.length} 筆${ids.length?'('+E([...ts].map(tn).join('、'))+')':''}${bad?'<div class=&quot;wn&quot;>所選紀錄包含不同服務對象,請改為同一位。</div>':''}</span>
+<button class=&quot;p&quot; style=&quot;flex:0 0 auto&quot; ${ids.length&amp;&amp;!bad?'':'disabled'} onclick=&quot;openC()&quot;>整理成服務紀錄</button></div>`}
+function tog(i,c){c?sel.add(i):sel.delete(i);rOv()}
+function delRec(i){const b=$('d-'+i);if(b.dataset.s){db.records=db.records.filter(r=>r.id!==i);sel.delete(i);save();rOv()}else{b.dataset.s=1;b.textContent='再按一次確定刪除'}}
+/* 整理 */
+const lines=(a,f)=>a.map(r=>f(r)).filter(Boolean).join('\n');
+function draft(){const rs=C.src.map(i=>db.records.find(r=>r.id===i)).filter(Boolean).sort((a,b)=>a.date.localeCompare(b.date)||a.created-b.created);
+const L=f=>rs.map(f).filter(Boolean).map((t,i)=>(i+1)+'. '+t).join('\n');
+C.event=L(r=>(r.event||r.perf)&amp;&amp;md(r.date)+' '+[r.event,r.perf&amp;&amp;'個案表現:'+r.perf].filter(Boolean).join(';'));
+C.action=L(r=>r.action&amp;&amp;md(r.date)+' '+r.action);
+C.res=L(r=>r.res&amp;&amp;md(r.date)+' '+r.res);
+C.follow=L(r=>r.track&amp;&amp;md(r.date)+' '+(r.tnote||'需追蹤(未填說明)'))||'無需追蹤';
+C.text=rs.map(r=>r.event+' '+r.action).join(' ');
+if(!C.p1){const s=sug();if(s[0])C.p1=s[0].n;if(s[1])C.p2=s[1].n}}
+function sug(){const t=C.text||'';let dx=[];try{if(refOK())dx=parent.DICT_REF(t,[])||[]}catch(e){}
+return PL().map(p=>{const h=p.kw.filter(k=>k&amp;&amp;t.includes(k));const d=dx.filter(b=>b.dim&amp;&amp;String(b.dim).replace(/言語/g,'語言')===p.name);d.forEach(b=>h.push('辭典:'+b.name));return{n:p.name,h,s:h.length+(t.includes(p.name)?2:0)+d.reduce((a,b)=>a+(b.hi?2:1),0)}}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,2)}
+function openC(){const ids=[...sel],r=db.records.find(x=>x.id===ids[0]);C={id:null,src:ids,date:today(),tid:r.tid,p1:'',p2:'',other:''};draft();show('cmp')}
+function openS(id){const s=db.sums.find(x=>x.id===id);C={...s,id:s.id,src:[...s.src],p1:s.p1||'',p2:s.p2||'',other:s.other||''};C.text=C.src.map(i=>db.records.find(r=>r.id===i)).filter(Boolean).map(r=>r.event+' '+r.action).join(' ');show('cmp')}
+let PT='';
+const planOf=t=>(t&amp;&amp;db.planSel&amp;&amp;db.planSel[t])||[];
+function PL(){const pl=planOf(C&amp;&amp;C.tid);return pl.length?db.purposes.filter(p=>pl.includes(p.name)||(C&amp;&amp;(p.name===C.p1||p.name===C.p2))):db.purposes}
+const planLbl=n=>{const pl=planOf(C&amp;&amp;C.tid);return pl.length?(pl.includes(n)?'★ '+n:n+'（未勾選）'):n};
+function planInner(){const pl=planOf(C&amp;&amp;C.tid);if(!pl.length)return'';const bad=[C.p1,C.p2].filter(n=>n&amp;&amp;!pl.includes(n));return `<div class=&quot;sg&quot;>★ 僅列出「${E(tn(C.tid))}」個案服務計畫勾選的目的，請參考個案服務計畫。</div>`+(bad.length?`<div class=&quot;wn&quot;>目前選的「${bad.map(E).join('、')}」不在個案服務計畫勾選項目內，請確認。</div>`:'')}
+const planHint=()=>`<div id=&quot;plan-h&quot;>${planInner()}</div>`;
+function hintUpd(){const e=$('plan-h');if(e)e.innerHTML=planInner()}
+function planPick(){if(!PT||!db.targets.some(t=>t.id===PT))PT=(db.targets[0]||{}).id||'';if(!db.targets.length)return`<div class=&quot;mu&quot;>請先在上方建立服務對象，才能勾選個案服務計畫的目的。</div>`;
+return `<label>個案服務計畫：選擇服務對象</label><select onchange=&quot;PT=this.value;rSet()&quot;>${db.targets.map(t=>`<option value=&quot;${t.id}&quot;${t.id===PT?' selected':''}>${E(t.name)}</option>`).join('')}</select><div class=&quot;mu&quot;>勾選＝該對象個案服務計畫的目標。有勾選時，整合紀錄的「目的」只會列出勾選項目（請參考個案服務計畫）；沒有勾選則列出全部。<b id=&quot;plan-n&quot;>已勾選 ${planOf(PT).length} 項</b></div><div class=&quot;bar&quot;><button onclick=&quot;clrPlan()&quot;>全部取消勾選</button></div>`}
+const planBox=(n,i)=>`<input type=&quot;checkbox&quot; style=&quot;width:auto;margin:0 6px 0 0;vertical-align:middle&quot; ${PT?'':'disabled'} ${planOf(PT).includes(n)?'checked':''} onclick=&quot;event.stopPropagation()&quot; onchange=&quot;togPlan(${i},this.checked)&quot;>`;
+function togPlan(i,on){if(!PT)return;const n=db.purposes[i].name;db.planSel=db.planSel||{};const a=new Set(db.planSel[PT]||[]);on?a.add(n):a.delete(n);db.planSel[PT]=[...a];save();const e=$('plan-n');if(e)e.textContent='已勾選 '+a.size+' 項'}
+function clrPlan(){if(db.planSel)delete db.planSel[PT];save();rSet()}
+const pOpts=v=>'<option value=&quot;&quot;>—</option>'+Object.keys(G).concat([...new Set(PL().map(p=>p.group))].filter(g=>!G[g])).map(g=>{const a=PL().filter(p=>p.group===g);return a.length?`<optgroup label=&quot;${E(g)}&quot;>${a.map(p=>`<option value=&quot;${E(p.name)}&quot;${p.name===v?' selected':''}>${E(planLbl(p.name))}</option>`).join('')}</optgroup>`:''}).join('');
+function saveDraft(){try{if(C&amp;&amp;C.src&amp;&amp;!$('v-cmp').hidden)localStorage.setItem('svcdraft',JSON.stringify(C))}catch(e){}}
+function clearDraft(){try{localStorage.removeItem('svcdraft')}catch(e){}}
+function draftBanner(){let d=null;try{d=JSON.parse(localStorage.getItem('svcdraft')||'null')}catch(e){}if(!d||!d.src)return'';return `<div class='wn'>有一份尚未儲存的整合草稿（${E(d.date||'')}／${E(tn(d.tid))}）。<div class='bar'><button class='p' onclick='resumeDraft()'>繼續編輯</button><button onclick='clearDraft();rOv()'>捨棄草稿</button></div></div>`}
+function resumeDraft(){try{C=JSON.parse(localStorage.getItem('svcdraft'));C.rc=null;show('cmp')}catch(e){toast('草稿無法讀取')}}
+document.addEventListener('input',saveDraft);document.addEventListener('change',saveDraft);
+function rCmp(){rCmp0();saveDraft()}
+function rCmp0(){const s=sug(),srcs=C.src.map(i=>db.records.find(r=>r.id===i)).filter(Boolean),stale=C.id&amp;&amp;srcs.some(r=>r.updated>C.created);
+$('v-cmp').innerHTML=`${checkCard()}${refCard()}<div class=&quot;card&quot;><b>第二階段｜AI 整理:協助形成紀錄(提示詞模式)</b>
+<div class=&quot;mu&quot;><b>AI 負責文字整理,不代替工作人員判斷。</b>會做的事:歸納服務目的、整理事件與處遇、區分已發生的結果與後續追蹤、檢查資料是否缺漏或前後矛盾。</div>
+<div class=&quot;mu&quot;>① 複製提示詞 → ② 貼到你使用的 AI 取得回覆 → ③ 把回覆貼回下方並套用到欄位。送出前請確認內容已使用代號、不含可識別身分的資料。</div>
+<div class=&quot;row&quot; style=&quot;margin-top:8px&quot;><label style=&quot;margin:0&quot;>各欄字數上限 <input type=&quot;text&quot; style=&quot;width:80px&quot; value=&quot;${E(C.lim||150)}&quot; oninput=&quot;C.lim=this.value&quot;></label></div>
+<details ontoggle=&quot;if(this.open)$('pv').textContent=buildPrompt()&quot;><summary class=&quot;mu&quot;>預覽提示詞(送出前可檢查內容)</summary><pre id=&quot;pv&quot;></pre></details>
+<div class=&quot;bar&quot;><button class=&quot;p&quot; onclick=&quot;cpPrompt()&quot;>① 複製提示詞</button></div>
+<label>③ 貼上 AI 的回覆</label><textarea id=&quot;ai-in&quot; placeholder=&quot;貼上 AI 依格式輸出的回覆(含【目的】【內容】【處遇】【結果】【後續追蹤】【資料檢查】標籤)&quot;></textarea>
+<div class=&quot;bar&quot;><button class=&quot;p&quot; onclick=&quot;applyAI()&quot;>套用到欄位</button><button onclick=&quot;cpFix()&quot;>格式不對?複製修正提示詞</button></div>${missBox()}</div>
+<div class=&quot;card&quot;><b>整理服務紀錄</b>
+<div class=&quot;mu&quot;>服務對象:${E(tn(C.tid))}｜來源紀錄:${srcs.map(r=>md(r.date)).join('、')}</div>
+${stale?'<div class=&quot;wn&quot;>來源紀錄在彙整後已被修改,內容未自動更新。</div>':''}
+<label style=&quot;margin:8px 0&quot;><input type=&quot;checkbox&quot; ${C.fm===false?'':'checked'} onchange=&quot;C.fm=this.checked&quot;> 複製時把後續追蹤併入「結果」(四段格式)</label>
+<label>撰寫日</label><input type=&quot;date&quot; value=&quot;${C.date}&quot; oninput=&quot;C.date=this.value&quot;>
+<label>目的動詞(選填)</label><select oninput=&quot;C.verb=this.value&quot;>${['','增進','強化','養成','建立','維持'].map(v=>`<option${v===(C.verb||'')?' selected':''}>${v}</option>`).join('')}</select>
+<label>目的(主要)</label><select oninput=&quot;C.p1=this.value;hintUpd()&quot;>${pOpts(C.p1)}</select>
+<label>目的(次要,選填)</label><select oninput=&quot;C.p2=this.value;hintUpd()&quot;>${pOpts(C.p2)}</select>
+${planHint()}
+<label>其他目的(自行輸入,選填)</label><input type=&quot;text&quot; value=&quot;${E(C.other)}&quot; oninput=&quot;C.other=this.value&quot;>
+${C.reason?'<div class=&quot;sg&quot;>AI 的挑選理由:'+E(C.reason)+'</div>':''}<div class=&quot;sg&quot;>關鍵詞比對建議(離線):${s.length?s.map(x=>`<b>${E(x.n)}</b>(${x.h.length?'符合:'+E(x.h.join('、')):'名稱出現'})`).join('、'):'沒有符合的選項,請自行選擇。'}</div>
+<label>內容</label><textarea oninput=&quot;C.event=this.value&quot;>${E(C.event)}</textarea>
+<label>處遇</label><textarea oninput=&quot;C.action=this.value&quot;>${E(C.action)}</textarea>
+<label>結果(已發生:個案的反應)</label><textarea style=&quot;min-height:60px&quot; oninput=&quot;C.res=this.value&quot;>${E(C.res||'')}</textarea>
+<label>後續追蹤(需要追蹤的點)</label><textarea style=&quot;min-height:60px&quot; oninput=&quot;C.follow=this.value&quot;>${E(C.follow)}</textarea>
+${C.ref?`<div class='sg'><b>參考建議(辭典)</b>:僅供參考,不屬於服務紀錄內容,除非你按下方按鈕加入後續追蹤欄。<div style='white-space:pre-wrap;margin-top:4px'>${E(C.ref)}</div><div class='bar'><button onclick='refAdopt()'>加入後續追蹤欄(請審閱後再儲存)</button></div></div>`:''}
+<div class=&quot;bar&quot;><button class=&quot;p&quot; onclick=&quot;saveSum()&quot;>儲存</button><button onclick=&quot;copySum()&quot;>複製全文</button><button onclick=&quot;mailSum()&quot;>分享／寄 Email</button><button onclick=&quot;C.p1=C.p2='';draft();rCmp()&quot;>重新依來源產生</button><button onclick=&quot;show(C.id?'sums':'ov')&quot;>返回</button></div>
+<div class=&quot;mu&quot; style=&quot;margin-top:8px&quot;>寄信前請確認收件人是單位信箱，內容不含可識別資訊。</div>
+<div class=&quot;mu&quot; style=&quot;margin-top:8px&quot;>下方內容預設為依日期合併的基本整理;套用 AI 回覆後會被取代,也可直接手動修改。</div></div>`}
+function checkCard(){const rs=C.src.map(i=>db.records.find(r=>r.id===i)).filter(Boolean).sort((a,b)=>a.date.localeCompare(b.date)||a.created-b.created),L=[];
+rs.forEach(r=>{const d=md(r.date);if(!r.event)L.push(d+' 沒有填「發生什麼事」');if(!r.perf)L.push(d+' 沒有填「個案當時的表現」');if(!r.action)L.push(d+' 沒有填「我做了什麼」');if(!r.res)L.push(d+' 沒有填「個案的反應」');if(r.track&amp;&amp;!r.tnote)L.push(d+' 標示需要追蹤,但沒有說明要追蹤什麼')});
+const tx=rs.map(r=>[r.event,r.perf,r.action,r.res,r.tnote].join(' ')).join(' '),rk=/自傷|自殺|流血|受傷|暴力|攻擊|打人|性騷擾|肢體接觸|昏倒|抽搐|發作/.test(tx)?&quot;<div class='wn'>紀錄內容可能涉及安全或健康風險,請確認是否已通報督導或就醫。</div>&quot;:'';return rk+(L.length?`<div class='wn'><b>資料檢查(規則式):</b><br>${L.map(E).join('<br>')}</div>`:`<div class='sg'>資料檢查(規則式):未發現明顯缺漏。</div>`)+(C.chk?`<div class='sg'><b>AI 資料檢查:</b>僅列出疑點,請由工作人員判斷與補正;不會被儲存或複製。<div style='white-space:pre-wrap;margin-top:4px'>${E(C.chk)}</div></div>`:'')}
+function parseAI(t){const N='目的理由|目的|內容|處遇做法|處遇|結果|後續追蹤|資料檢查|參考建議|事件說明',P0='^[\\s#>*_\\-]*(?:\\d+[.、)]\\s*)?(?:\\*\\*|__)?',
+rA=new RegExp(P0+'[【\\[]\\s*('+N+')\\s*[】\\]](?:\\*\\*|__)?\\s*[:：]?\\s*(.*)$'),rB=new RegExp(P0+'('+N+')(?:\\*\\*|__)?\\s*[:：]\\s*(?:\\*\\*|__)?\\s*(.*)$'),rC=new RegExp(P0+'('+N+')(?:\\*\\*|__)?\\s*$');
+const o={};let cur=null;
+t.replace(/```[a-z]*/gi,'').split(/\r?\n/).forEach(l=>{const m=l.match(rA)||l.match(rB)||l.match(rC);if(m){cur=m[1];o[cur]=o[cur]||[];if(m[2]&amp;&amp;m[2].trim())o[cur].push(m[2].trim())}else if(cur)o[cur].push(l)});
+const ks=Object.keys(o),lk=ks[ks.length-1];if(lk){const a=o[lk];for(let i=0;i<a.length;i++){if(!a[i].trim()){const nx=a.slice(i+1).find(x=>x.trim());if(nx&amp;&amp;!/^\s*(\d+[.、)]|[-•*]|[(（])/.test(nx)){a.length=i;break}}}}
+const r={};for(const k in o)r[k]=o[k].join('\n').replace(/\*\*|__/g,'').trim();
+if(!r['內容']&amp;&amp;r['事件說明'])r['內容']=r['事件說明'];if(!r['處遇']&amp;&amp;r['處遇做法'])r['處遇']=r['處遇做法'];return r}
+function missBox(){return C.miss&amp;&amp;C.miss.length?`<div class='wn'>AI 回覆中找不到:${C.miss.map(x=>'【'+x+'】').join('、')}。可按「格式不對?複製修正提示詞」,貼回同一個 AI 請它重新排版後,再貼回上方。</div>`:''}
+function cpFix(){const t='請把你剛才的整理結果,改成下列固定格式重新輸出。規則:標籤使用全形方括號【】,每個標籤獨立一行,內容寫在標籤的下一行;不要使用 Markdown(不要粗體、標題、表格);不要加任何說明文字;內容只調整格式,不要改寫。\n\n【目的】\n【目的理由】\n【內容】\n【處遇】\n【結果】\n【後續追蹤】\n【資料檢查】\n\n各標籤下的內容用 1. 2. 3. 條列;沒有內容的寫「無」。';try{navigator.clipboard.writeText(t).then(()=>toast('已複製修正提示詞'),()=>toast('此環境無法複製'))}catch(e){toast('此環境無法複製')}}
+let EF={df:[]};
+function efBar(){EF={df:[]};if(!refOK())return'';return `<div class=&quot;card&quot; style=&quot;margin-top:10px&quot;><b>查詢問題策略</b><div class=&quot;mu&quot;>依上方填寫的內容做模糊比對,列出辭典中可能相關的策略;可逐項加入追蹤。</div><div class=&quot;bar&quot; style=&quot;margin-top:8px&quot;><button onclick=&quot;efRun()&quot;>查詢問題策略</button><input id=&quot;ef-qk&quot; placeholder=&quot;補充關鍵字(選填)&quot; style=&quot;flex:1;min-width:120px&quot;></div><label style=&quot;font-weight:400;margin:4px 0&quot;><input type=&quot;checkbox&quot; id=&quot;ef-p&quot;> 包含待審核資料(試用)</label><div id=&quot;ef-res&quot;></div></div>`}
+function efRun(){if(!refOK())return toast('單獨檔案沒有辭典資料,請使用合併版');const t=['e-ev','e-pf','e-ac','e-rs','ef-qk'].map(i=>$(i)?$(i).value.trim():'').filter(Boolean).join(' ');
+if(!t)return toast('請先填寫上方內容,或輸入補充關鍵字');try{EF.df=parent.DICT_FIND(t,$('ef-p').checked)||[]}catch(e){EF.df=[]}$('ef-res').innerHTML=efHtml()}
+function efHtml(){const L=EF.df||[];return(L.length?L.map((b,i)=>`<div style=&quot;margin:8px 0;padding-bottom:8px;border-bottom:1px solid rgba(128,128,128,.3)&quot;><span class=&quot;bd&quot;>${E(b.cat)}${b.dim?'｜'+E(b.dim):''}</span>${b.st!=='已審核'?' <span class=&quot;bd wn&quot;>待審核</span>':''} <b>${E(b.name)}</b> <span class=&quot;mu&quot;>${E(b.lv||'')}</span><div class=&quot;mu&quot;>常見說法:${E(b.said)}</div>${b.strs.map((x,j)=>`<div style=&quot;margin:6px 0&quot;><b>${E(x.n)}</b>${x.p?'<div class=&quot;mu&quot;>目的:'+E(x.p)+'</div>':''}${x.d?'<div>做法:'+E(x.d)+'</div>':''}<div class=&quot;bar&quot;><button onclick=&quot;efAdd(${i},${j})&quot;>加入追蹤</button></div></div>`).join('')}${b.na?'<div class=&quot;mu&quot;>不適用情況:'+E(b.na)+'</div>':''}${b.flag?'<div class=&quot;wn&quot;><b>紅旗／轉介:</b>'+E(b.flag)+'</div>':''}</div>`).join(''):'<div class=&quot;mu&quot;>沒有找到相近的問題策略。可補充關鍵字後再查。</div>')+'<div class=&quot;mu&quot;>以上為辭典中可能相關的策略,僅供參考,請依現場狀況判斷。</div>'}
+function efAdd(i,j){const b=(EF.df||[])[i],x=b&amp;&amp;b.strs[j];if(!x)return;const line='(參考)辭典「'+b.name+'」的策略「'+x.n+'」'+(x.d?':'+x.d.replace(/[。.]+$/,''):'')+(b.st!=='已審核'?'(待審核資料)':'');
+const tn_=$('e-tn'),f=tn_.value.trim(),n=(f.match(/^\s*\d+[.、]/gm)||[]).length;tn_.value=(f?f+'\n':'')+(f?n+1:1)+'. '+line;$('e-tr').value='1';$('e-tw').hidden=false;toast('已加入追蹤,請審閱修改後再儲存')}
+function refOK(){try{return typeof parent.DICT_REF==='function'}catch(e){return false}}
+function refStatus(){return refOK()?'已連接辭典(依紀錄內容比對,請在下方勾選相關的行為)':'未連接(單獨檔案沒有辭典資料)'}
+function refCands(){if(!refOK())return[];const rs=C.src.map(i=>db.records.find(r=>r.id===i)).filter(Boolean);try{return parent.DICT_REF(rs.map(r=>(r.event||'')+' '+(r.action||'')).join(' '),[C.p1,C.p2].filter(Boolean))||[]}catch(e){return[]}}
+function refInit(){C.rc=refCands();C.rsel=C.rc.filter(x=>x.hi).map(x=>x.id)}
+function refTog(id,on){const s=new Set(C.rsel);on?s.add(id):s.delete(id);C.rsel=[...s]}
+function refReset(){C.rc=null;C.lab=null;rCmp()}
+function refSel(){return(C.rc||[]).filter(x=>C.rsel.includes(x.id))}
+function refLabelsOf(){return[...new Set(refSel().flatMap(b=>b.st.map(x=>x.n)))]}
+function refAuto(r){let best='',bs=0;try{refSel().forEach(b=>b.st.forEach(x=>{const sc=parent.DICT_SIM(r.action||'',x.n+' '+x.d);if(sc>bs){bs=sc;best=x.n}}))}catch(e){}return bs>=0.3?best:''}
+function refLabOf(r){return(C.lab&amp;&amp;C.lab[r.id]!==undefined)?C.lab[r.id]:refAuto(r)}
+function refLab(id,v){C.lab=C.lab||{};C.lab[id]=v}
+function refApply(){const rs=C.src.map(i=>db.records.find(r=>r.id===i)).filter(Boolean).sort((a,b)=>a.date.localeCompare(b.date)),g={},ord=[];
+rs.forEach(r=>{if(!r.action)return;const k=refLabOf(r)||'其他處遇';if(!g[k]){g[k]=[];ord.push(k)}g[k].push(md(r.date)+' '+r.action)});
+C.action=ord.map((k,i)=>(i+1)+'. '+(k==='其他處遇'?'':'【'+k+'】')+g[k].join(';')).join('\n');
+const used=new Set(ord.filter(k=>k!=='其他處遇')),L=[];
+refSel().forEach(b=>b.st.forEach(x=>{if(!used.has(x.n))L.push('(參考)辭典「'+b.name+'」的策略「'+x.n+'」尚未見於處遇'+(x.d?':'+x.d.replace(/[。.]+$/,''):'')+'。'+(b.na?'(注意不適用情況:'+b.na+')':''))}));
+used.forEach(k=>L.push('(參考)已採用「'+k+'」,建議在後續追蹤註明觀察期與成效(改善/持平/退步)。'));
+if(!L.length)L.push('(參考)沒有可建議的辭典策略。');
+C.ref=L.slice(0,6).map((t,i)=>(i+1)+'. '+t).join('\n');rCmp();toast('已套用規則式初版,請逐欄審閱')}
+function refAdopt(){if(!C.ref)return;const f=(C.follow||'').trim();C.follow=(f&amp;&amp;!/^無需追蹤/.test(f)?f+'\n':'')+C.ref;rCmp();toast('已加入後續追蹤欄,請審閱修改後再儲存')}
+function refCard(){if(!refOK())return'';if(!C.rc)refInit();
+const sel=refSel(),rs=C.src.map(i=>db.records.find(r=>r.id===i)).filter(Boolean).sort((a,b)=>a.date.localeCompare(b.date));
+const txt=rs.map(r=>[r.event,r.action,r.tnote].join(' ')).join(' '),done=/通報|轉介|督導|就醫|家長|家屬|主管/.test(txt);
+let w=sel.filter(x=>x.flag).map(x=>`<div class='wn'><b>紅旗／轉介(${E(x.name)}):</b>${E(x.flag)}${done?'':'<br>紀錄中未見通報、轉介或聯繫的描述,請確認是否需要補記。'}</div>`).join('');
+if(!w&amp;&amp;/自傷|自殺|流血|受傷|暴力|攻擊|打人|性騷擾|肢體接觸|昏倒|抽搐|發作/.test(txt))w=`<div class='wn'>紀錄內容可能涉及安全或健康風險,請確認是否已通報督導或就醫。</div>`;
+const rows=C.rc.length?C.rc.map(x=>`<label style='display:block;margin:6px 0;font-weight:400'><input type='checkbox' ${C.rsel.includes(x.id)?'checked':''} onchange=&quot;refTog('${x.id}',this.checked)&quot;> <b>${E(x.name)}</b>${x.dim?'(項度:'+E(x.dim)+')':''} <span class='mu'>${x.score==null?'依目的':(x.hi?'高度相符':'可能相符')}</span></label>`).join(''):`<div class='mu'>沒有找到相近的辭典行為。</div>`;
+const labs=refLabelsOf(),acts=sel.length?rs.filter(r=>r.action).map(r=>{const cur=refLabOf(r);return `<div style='margin:6px 0'><span class='mu'>${md(r.date)}</span> ${E(r.action.length>40?r.action.slice(0,40)+'…':r.action)}<br><select onchange=&quot;refLab('${r.id}',this.value)&quot;><option value=''>其他處遇(不歸類)</option>${labs.map(l=>`<option${l===cur?' selected':''}>${E(l)}</option>`).join('')}</select></div>`}).join(''):'';
+return `${w}<div class='card'><b>辭典比對與規則式初版(不使用 AI)</b><div class='mu'>依來源紀錄內容與辭典做文字比對。請勾選真正相關的行為;勾選後可調整處遇的歸類,再按「套用規則式初版到欄位」。更改目的後,請按「重新比對」。</div>${rows}${acts?`<div class='mu' style='margin-top:8px'>處遇歸類(已自動比對,可更改):</div>${acts}`:''}<div class='bar'><button onclick='refReset()'>重新比對</button>${sel.length?`<button class='p' onclick='refApply()'>套用規則式初版到欄位</button>`:''}</div></div>`}
+function refLines(){if(!refOK())return[];if(!C.rc)refInit();const a=refSel();if(!a.length)return[];
+const L=['【辭典參考】(僅供對照用,不是來源紀錄,也不是個案實際發生的事)'];
+a.forEach(b=>{L.push('・行為:'+b.name+(b.dim?'(項度:'+b.dim+')':''));b.st.forEach(x=>L.push('   策略方向:'+x.n+(x.p?'(目的:'+x.p+')':'')+(x.d?'｜做法:'+x.d:'')));if(b.na)L.push('   不適用情況:'+b.na);if(b.flag)L.push('   紅旗/轉介:'+b.flag)});
+return L}
+function buildPrompt(){const rs=C.src.map(i=>db.records.find(r=>r.id===i)).filter(Boolean).sort((a,b)=>a.date.localeCompare(b.date)||a.created-b.created),n=parseInt(C.lim)||150,rp=s=>String(s).split(tn(C.tid)).join('個案');const RF=refLines(rs);
+return['你是協助庇護工場輔導人員整理服務紀錄的助理。你只負責文字整理,不代替工作人員判斷:不要新增判斷、診斷或建議。','請依下列「來源紀錄」完成四件事:(1)歸納服務目的;(2)整理事件與處遇;(3)區分已發生的結果與後續追蹤;(4)檢查資料是否缺漏或前後矛盾。','','【稱呼】來源紀錄中的服務對象,一律稱「個案」(不使用代號或姓名);工作人員一律稱「就服員」。','【輸出方式】只輸出下方【輸出格式】中的標籤與內容,第一行必須是【目的】;標籤使用全形方括號【】、各自獨立一行,內容寫在標籤的下一行;不要使用 Markdown(粗體、標題、表格),不要加前言或結語;內容中不要再使用【】符號。','【目的選項】(請從中挑選最符合的1～2項,主要的放前面'+(planOf(C.tid).length?';這些是個案服務計畫勾選的目標,請只從中挑選':'')+')',...PL().map(p=>p.name+(p.desc?':'+p.desc:'')),'','【撰寫規則】',
+'1. 只能依來源紀錄的內容撰寫,不可新增紀錄中沒有的事實、原因或診斷,也不要推測。',
+'2. 目的是本次服務的目標。請從上述選項挑選,並以「增進」「強化」「養成」「建立」其中一個動詞開頭,後面接選項名稱(選項名稱須與上述完全相同),例如「增進對人的挫折忍受力」;並用一句話說明挑選理由。',
+'3. 內容整合來源紀錄的「發生」與「表現」:用條列式(1. 2. 3.),依發生先後排列,每點用一至兩句簡要說明當時發生的狀況與個案的表現,並標註日期或期間;性質相同的狀況可合併為一點,但不可打亂時間先後。避免故事敘述、日記式的描寫,不要寫過多細節。',
+'4. 處遇是就服員提供的策略。請用條列式(1. 2. 3.),寫出提供的策略或做法,將相似的處遇歸類合併為一項,不逐日重複列出,每項簡述做法並可標註日期或期間;不要用故事敘述或逐句重現對話。寫法示例:「提供工作操作的輔具」、「觀察到開始出現人際口角時,預先口頭提醒留意自己的情緒,並討論是否暫時到休息室休息」。語氣客觀、專業、簡潔,不使用評價性字眼。',
+'5. 結果只寫「已經發生」的情形,即個案對本次談話或處遇的反應(來源紀錄的「反應」)。不要把尚未發生的事寫進結果;若沒有,請寫「無」。',
+'6. 後續追蹤只寫「尚待進行」的事項,只能根據來源紀錄中標註「需追蹤」或有追蹤說明的內容撰寫;若沒有,請寫「無需追蹤」,不要自行建議追蹤事項。',
+'7. 內容、處遇、結果、後續追蹤各以不超過'+n+'字為原則;各項若有多點,請條列。',
+'8. 時序與前後脈絡:(a)內容依先後順序敘述,以「先……後來……」「之後」「再次」「最近一次」等用語銜接,讓前一個狀況與後一個狀況的關係清楚;(b)若前後狀況有變化(改善、持平、退步或表現形式改變),必須明確寫出「從什麼狀況變成什麼狀況」,並標示轉變的時間點;(c)處遇也依先後排列,並寫明該處遇是針對哪一個狀況,以及實施後紀錄中出現什麼變化;(d)內容的最後一點請交代最近一次紀錄時的狀況;(e)前後因果只能依紀錄明確寫到的內容陳述,紀錄沒有說明原因時,只說明「先後發生」,不可推論是因為某項處遇才改變。',
+'9. 資料檢查:只列出疑點,不要自行補上或猜測答案。檢查項目:(a)缺漏,例如有事件卻沒有處遇、沒有寫個案的反應、日期或先後不明、標示需追蹤卻沒有說明要追蹤什麼;(b)前後矛盾,例如前後描述不一致、先寫改善後寫沒有變化卻沒有交代、處遇與反應對不起來。每個疑點一行,並註明是哪一天的紀錄;沒有疑點寫「無」。',
+...(RF.length?['10. 處遇的歸類命名:歸類合併相似處遇時,若某項處遇的性質與【辭典參考】中的策略方向相符,請在該項開頭以「策略方向名稱:」作為小標題;不相符就不要套用。辭典參考只用來命名與歸類,處遇的實際內容與日期仍只能依來源紀錄,不可把辭典中的策略寫成已執行的處遇。','11. 另列【參考建議】:請根據【辭典參考】,並對照來源紀錄中已試過的處遇與成效,列出1～3項可考慮的後續做法:已試過且有改善的,可建議延續或調整;已試過但未見改善的,可建議辭典中不同方向的策略;尚未試過的,可建議辭典中的相關策略。每項一句,開頭註明「(參考)」,並註明依據的策略方向。須遵守辭典標示的不適用情況;若辭典附有紅旗/轉介,請在建議的最前面提醒需先通報或評估。這些不是紀錄中的事實,不得寫入內容、處遇、結果或後續追蹤;沒有可用的參考資料時寫「無」。']:[]),
+...(RF.length?['',...RF]:[]),'','【輸出格式】(括號內是說明,請不要輸出括號與其中的文字)','【目的】','(動詞+選項名稱;若有次要目的,用頓號接在後面)','【目的理由】','(一句話)','【內容】','1. ……(日期或期間)','2. ……','【處遇】','1. ……(日期或期間)','2. ……','【結果】','1. ……(沒有則寫「無」)','【後續追蹤】','1. ……(沒有則寫「無需追蹤」)','【資料檢查】','1. ……(沒有疑點則寫「無」)',...(RF.length?['【參考建議】','1. (參考)……(沒有可用的參考資料則寫「無」)']:[]),
+'','【格式示意】(只示範排版;內容與本次來源無關,請勿引用)','【目的】強化遵循操作程序','【目的理由】來源紀錄顯示個案多次未依步驟操作。','【內容】','1. 11/25~11/26 個案製作麵糰時兩次未依順序加入材料。','2. 11/28 個案已能依步驟完成,與前兩次相比有改善。','【處遇】','1. 11/25 現場提醒並示範步驟;11/26 起提供圖示步驟卡,並給予口頭鼓勵。','【結果】','1. 個案表示步驟卡有幫助,願意繼續使用。','【後續追蹤】','1. 一週後確認步驟卡的使用情形。','【資料檢查】','1. 〇/〇 紀錄未寫個案的反應。',
+'','【來源紀錄】(已依發生先後由早到晚排列)',...rs.map(r=>r.date+'|發生:'+rp(r.event||'(未填)')+'|表現:'+rp(r.perf||'(未填)')+'|處遇:'+rp(r.action||'(未填)')+'|反應:'+rp(r.res||'(未填)')+'|追蹤:'+(r.track?rp(r.tnote||'需追蹤(未填說明)'):'無')),'','請現在開始輸出。第一行請直接寫【目的】,不要加任何前言。'].join('\n')}
+
+function cpPrompt(){const t=buildPrompt(),f=()=>{$('pv').textContent=t;$('pv').parentElement.open=true;toast('此環境無法自動複製,請從預覽中手動複製')};try{navigator.clipboard.writeText(t).then(()=>toast('已複製提示詞'),f)}catch(e){f()}}
+function applyAI(){const t=$('ai-in').value.trim();if(!t)return toast('請先貼上 AI 的回覆');const P=parseAI(t),g=k=>P[k]||'';
+const ev=g('內容')||g('事件說明'),ac=g('處遇')||g('處遇做法'),rs_=g('結果'),fo=g('後續追蹤'),ck=g('資料檢查'),p=g('目的'),rf=g('參考建議');
+if(!ev&amp;&amp;!ac&amp;&amp;!fo&amp;&amp;!rs_){C.event=t;C.miss=['目的','內容','處遇','結果','後續追蹤'];rCmp();return toast('格式無法拆解,已整段放入內容,請自行調整')}
+C.miss=['目的','內容','處遇','結果','後續追蹤'].filter(k=>!P[k]);if(ev)C.event=ev;if(ac)C.action=ac;if(rs_)C.res=rs_;if(fo)C.follow=fo;C.reason=g('目的理由');C.ref=rf;C.chk=ck;
+const f=db.purposes.filter(x=>p.includes(x.name)).sort((a,b)=>p.indexOf(a.name)-p.indexOf(b.name));
+const vb=p.match(/增進|強化|養成|建立|維持/);if(vb)C.verb=vb[0];if(f.length){C.p1=f[0].name;C.p2=f[1]?f[1].name:'';C.other=''}else if(p){C.p1=C.p2='';C.other=p}
+rCmp();toast(C.miss.length?'已套用,但回覆缺少'+C.miss.map(x=>'【'+x+'】').join(''):'已套用,請逐欄審閱後儲存')}
+function pur(){return(C.verb||'')+[C.p1||C.other,C.p2].filter(Boolean).join('、')+(C.p1&amp;&amp;C.other?'、'+C.other:'')}
+function saveSum(){if(!pur())return toast('請選擇或輸入目的');const o={date:C.date,tid:C.tid,src:C.src,p1:C.p1,p2:C.p2,other:C.other,verb:C.verb||'',purpose:pur(),event:C.event,action:C.action,res:C.res||'',follow:C.follow};
+if(C.id)Object.assign(db.sums.find(s=>s.id===C.id),o);else{db.sums.push({id:uid(),created:Date.now(),...o});sel.clear()}
+save();clearDraft();toast('已儲存');show('sums')}
+function sumText(){const res=C.res||'',tail=C.follow&amp;&amp;C.follow!=='無需追蹤'?C.follow:'';
+const rt=C.fm===false?'結果：\n'+res+'\n\n後續追蹤：\n'+(C.follow||''):'結果：\n'+res+(tail?'\n後續追蹤：\n'+tail:'');
+return '服務對象：'+tn(C.tid)+'\n撰寫日：'+C.date.replace(/-/g,'/')+'\n\n目的：\n'+pur()+'\n\n內容：\n'+C.event+'\n\n處遇：\n'+C.action+'\n\n'+rt}
+function isMob(){return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&amp;&amp;navigator.maxTouchPoints>1)}
+function mailTo(sub,t){const u='mailto:?subject='+encodeURIComponent(sub)+'&amp;body='+encodeURIComponent(t.replace(/\n/g,'\r\n')),a=document.createElement('a');
+if(u.length>1800){try{navigator.clipboard.writeText(t).then(()=>toast('內容較長，已複製全文，請在郵件中貼上'),()=>toast('內容較長，請先按「複製全文」再貼到郵件'))}catch(e){toast('內容較長，請先按「複製全文」再貼到郵件')}a.href='mailto:?subject='+encodeURIComponent(sub)}else a.href=u;
+document.body.appendChild(a);a.click();a.remove()}
+function mailSum(){const t=sumText(),sub='服務紀錄｜'+tn(C.tid)+'｜'+C.date.replace(/-/g,'/');
+if(isMob()&amp;&amp;navigator.share){navigator.share({title:sub,text:t}).then(()=>toast('已開啟分享'),e=>{if(!e||e.name!=='AbortError')mailTo(sub,t)});return}
+mailTo(sub,t)}
+function copySum(){const t=sumText();try{navigator.clipboard.writeText(t).then(()=>toast('已複製'),()=>toast('此環境無法複製'))}catch(e){toast('此環境無法複製')}}
+/* 服務紀錄清單 */
+const FS={m:'',t:''};
+function rSums(){const l=db.sums.filter(s=>(!FS.m||s.date.startsWith(FS.m))&amp;&amp;(!FS.t||s.tid===FS.t)).sort((a,b)=>b.date.localeCompare(a.date));
+$('v-sums').innerHTML=`<div class=&quot;card&quot;><div class=&quot;row&quot;><select onchange=&quot;FS.m=this.value;rSums()&quot;>${mOpts(db.sums,FS.m)}</select><select onchange=&quot;FS.t=this.value;rSums()&quot;>${tOpts(FS.t,1)}</select></div><div class=&quot;mu&quot; style=&quot;margin-top:6px&quot;>月份依撰寫日計算</div></div>
+<div class=&quot;card&quot;>${l.length?l.map(s=>{const st=s.src.some(i=>{const r=db.records.find(x=>x.id===i);return r&amp;&amp;r.updated>s.created});return`<div class=&quot;it&quot;><div style=&quot;flex:1&quot;><div><b>${s.date.replace(/-/g,'/')}</b> ${E(tn(s.tid))}<span class=&quot;bd&quot;>${E(s.purpose)}</span>${st?'<span class=&quot;bd wn&quot;>來源已更新</span>':''}${s.src.some(i=>{const r=db.records.find(x=>x.id===i);return r&amp;&amp;r.track})?'<span class=&quot;bd wn&quot;>有後續追蹤</span>':''}</div>
+<div class=&quot;mu&quot;>${E(s.event.slice(0,70))}…</div></div><button onclick=&quot;openS('${s.id}')&quot;>檢視/編輯</button></div>`}).join(''):'<div class=&quot;mu&quot;>尚無服務紀錄。到「總覽」勾選紀錄後即可整理。</div>'}</div>`}
+/* 設定 */
+function rSet(){$('v-set').innerHTML=`${window.showDirectoryPicker?`<div class=&quot;card&quot;><b>資料存放位置</b><div class=&quot;mu&quot;>資料預設存在此瀏覽器。選擇資料夾後,每次儲存會同步一份「服務紀錄資料.json」並保留當日備份。僅電腦版 Chrome／Edge 支援,且每次重新開啟需再允許存取。</div>
+<div class=&quot;bar&quot;><button onclick=&quot;pick()&quot;>選擇資料夾</button></div><div id=&quot;fst&quot; class=&quot;mu&quot; style=&quot;margin-top:6px&quot;>${dir?'已選擇資料夾「'+E(dir.name)+'」':'尚未選擇資料夾'}</div></div>`:`<div class=&quot;card&quot;><b>資料備份</b><div class=&quot;mu&quot;>手機瀏覽器無法自動同步到資料夾，請定期到下方「備份與還原」匯出備份。</div></div>`}
+<div class=&quot;card&quot;><b>服務對象</b><div class=&quot;mu&quot;>請使用代號或縮寫,避免輸入可識別身分的資料。</div><div class=&quot;row&quot; style=&quot;margin-top:8px&quot;><input type=&quot;text&quot; id=&quot;s-t&quot; placeholder=&quot;例如 A01&quot;><button style=&quot;flex:0 0 auto&quot; onclick=&quot;addT()&quot;>新增</button></div>
+${db.targets.map(t=>`<div class=&quot;it&quot;><span style=&quot;flex:1&quot;>${E(t.name)} <span class=&quot;mu&quot;>(${db.records.filter(r=>r.tid===t.id).length}筆)</span></span><button onclick=&quot;delT('${t.id}')&quot;>刪除</button></div>`).join('')}</div>
+<div class=&quot;card&quot;><b>備份與還原</b><div class=&quot;bar&quot;><button onclick=&quot;bk()&quot;>產生備份內容</button><button onclick=&quot;cp()&quot;>複製</button><button onclick=&quot;dl()&quot;>下載／分享檔案</button><button class=&quot;p&quot; onclick=&quot;rs()&quot;>用文字還原</button></div>
+<label>或選擇備份檔</label><input type=&quot;file&quot; accept=&quot;.json&quot; onchange=&quot;rf(this)&quot;><textarea id=&quot;bk&quot; style=&quot;margin-top:8px&quot; placeholder=&quot;備份內容會顯示在這裡;還原時貼上內容後按「用文字還原」(會覆蓋目前資料)&quot;></textarea></div>
+<div class=&quot;card&quot;><b>目的選項</b>${planPick()}<div class=&quot;mu&quot;>可補充說明與關鍵詞(逗號分隔),離線比對建議會參考這些內容。</div>
+${db.purposes.map((p,i)=>`<details><summary>${planBox(p.name,i)}${E(p.name)} <span class=&quot;mu&quot;>${E(p.group)}</span></summary><label>說明</label><input type=&quot;text&quot; value=&quot;${E(p.desc)}&quot; onchange=&quot;db.purposes[${i}].desc=this.value;save()&quot;><label>關鍵詞</label><input type=&quot;text&quot; value=&quot;${E(p.kw.join(','))}&quot; onchange=&quot;db.purposes[${i}].kw=this.value.split(/[,,、]/).map(s=>s.trim()).filter(Boolean);save()&quot;></details>`).join('')}
+<div class=&quot;row&quot; style=&quot;margin-top:10px&quot;><input type=&quot;text&quot; id=&quot;p-n&quot; placeholder=&quot;新增目的名稱&quot;><select id=&quot;p-g&quot;>${Object.keys(G).map(g=>`<option>${g}</option>`).join('')}</select><button style=&quot;flex:0 0 auto&quot; onclick=&quot;addP()&quot;>新增</button></div></div>`}
+function addT(){const v=$('s-t').value.trim();if(!v)return;if(db.targets.some(t=>t.name===v))return toast('已有相同代號');db.targets.push({id:uid(),name:v});save();rSet()}
+function delT(i){if(db.records.some(r=>r.tid===i))return toast('此對象已有紀錄,無法刪除');db.targets=db.targets.filter(t=>t.id!==i);if(db.planSel)delete db.planSel[i];save();rSet()}
+function addP(){const n=$('p-n').value.trim();if(!n)return;db.purposes.push({name:n,group:$('p-g').value,desc:'',kw:[]});save();rSet()}
+const J=()=>JSON.stringify(db,null,1);
+function bk(){$('bk').value=J()}
+function cp(){bk();try{navigator.clipboard.writeText(J()).then(()=>toast('已複製備份內容'),()=>toast('請手動複製文字框內容'))}catch(e){toast('請手動複製文字框內容')}}
+function dl(){try{const t=JSON.stringify(db),n='服務紀錄備份-'+today()+'.json',f=new File([t],n,{type:'application/json'});if(navigator.canShare&amp;&amp;navigator.canShare({files:[f]})){navigator.share({files:[f],title:n}).then(()=>toast('已分享／儲存備份'),e=>{if(!e||e.name!=='AbortError')dl0()});return}}catch(e){}dl0()}
+function dl0(){bk();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([J()],{type:'application/json'}));a.download='服務紀錄備份-'+today()+'.json';a.click();toast('若沒有下載,請改用「複製」')}
+function rf(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('bk').value=r.result;toast('已讀取,按「用文字還原」套用')};r.readAsText(f)}
+function rs(){try{const d=JSON.parse($('bk').value);if(!d.records||!d.targets||!d.sums||!d.purposes)throw 0;db=d;sel.clear();save();toast('已還原');rSet()}catch(e){toast('內容格式不正確,無法還原')}}
+/* 資料夾 */
+async function mirror(){if(!dir)return;try{const j=J();for(const n of['服務紀錄資料.json','備份-'+today()+'.json']){const h=await dir.getFileHandle(n,{create:true}),w=await h.createWritable();await w.write(j);await w.close()}
+const x=$('fst');if(x)x.textContent='已同步到資料夾「'+dir.name+'」('+new Date().toLocaleTimeString()+')'}catch(e){const x=$('fst');if(x)x.textContent='寫入資料夾失敗,請重新選擇資料夾'}}
+async function pick(){try{dir=await window.showDirectoryPicker({mode:'readwrite'})}catch(e){$('fst').textContent='此環境無法選擇資料夾,請改用備份功能或在 Chrome／Edge 開啟。';return}
+let t='';try{t=await(await(await dir.getFileHandle('服務紀錄資料.json')).getFile()).text()}catch(e){}
+if(t.trim()){window._p=t;$('fst').innerHTML='資料夾內已有資料檔。<div class=&quot;bar&quot;><button class=&quot;p&quot; onclick=&quot;try{db=JSON.parse(window._p);save();rSet();toast(\'已載入\')}catch(e){toast(\'檔案格式不正確\')}&quot;>載入資料夾內的資料</button><button onclick=&quot;mirror()&quot;>用目前資料覆蓋</button></div>'}else{await mirror();$('fst').textContent='已選擇資料夾「'+dir.name+'」並完成同步'}}
+show('entry');
+</script></body></html>
+"></iframe></div>
+<script>(()=>{
+const LV=['獨立完成','口頭提示','手勢或示範','肢體協助'],g=id=>document.getElementById(id),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const F=g('svcf'),PN={home:'homepane',cards:'cardpane'};let db=null,mem=new Map(),cur=null,ref='',aiOpen=false,seeding=false;
+function setTop(k){document.querySelectorAll('#topnav button').forEach(b=>b.classList.toggle('on',b.dataset.k===k))}
+window.go=k=>{const p=PN[k]?k:'svc';['home','cards','svc'].forEach(x=>g(x==='svc'?'svcpane':PN[x]).hidden=x!==p);setTop(k);window.scrollTo(0,0);
+ if(p==='svc'){try{const w=F.contentWindow;if(k==='entry')w.eval('editId=null');w.show(k)}catch(e){}}if(k==='cards'){g('printarea').hidden=true;g('cardui').hidden=false;if(!seeding)list()}};
+document.querySelectorAll('#topnav button').forEach(b=>b.onclick=()=>go(b.dataset.k));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+function fit(){try{const w=F.contentWindow,d=F.contentDocument;if(w.__fit)return;w.__fit=1;const st=d.createElement('style');st.textContent='header{display:none!important}input,select,textarea{font-size:16px!important}button{min-height:40px}';d.head.appendChild(st);const o=w.show;w.show=t=>{o(t);if(!g('svcpane').hidden)setTop(t==='cmp'?'sums':t)}}catch(e){}}
+F.addEventListener('load',fit);if(F.contentDocument&&F.contentDocument.readyState==='complete')fit();
+const open=()=>new Promise(r=>{try{const q=indexedDB.open('svc-cards',1);q.onupgradeneeded=()=>q.result.createObjectStore('s',{keyPath:'id'});q.onsuccess=()=>{db=q.result;r()};q.onerror=()=>r()}catch(e){r()}});
+const all=()=>db?new Promise(r=>{const q=db.transaction('s').objectStore('s').getAll();q.onsuccess=()=>r(q.result)}):Promise.resolve([...mem.values()]);
+const put=o=>db?new Promise(r=>{const t=db.transaction('s','readwrite');t.objectStore('s').put(o);t.oncomplete=r}):(mem.set(o.id,o),Promise.resolve());
+const del=id=>db?new Promise(r=>{const t=db.transaction('s','readwrite');t.objectStore('s').delete(id);t.oncomplete=r}):(mem.delete(id),Promise.resolve());
+const ready=open();
+const shrink=f=>new Promise(r=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const k=Math.min(1,800/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL('image/jpeg',.7))};i.onerror=()=>r('');i.src=u});
+const blank=()=>({id:uid(),title:'',steps:[{t:'',g:'',l:LV[1],img:''}],layout:'cards'});
+async function list(){await ready;const L=(await all()).sort((a,b)=>(b.updated||0)-(a.updated||0));
+ g('cardui').innerHTML=`<h1>步驟卡</h1><p class="sub">把任務拆成步驟，貼上照片，列印成流程圖或分步圖文卡。</p>${db?'':'<div class="warn">此瀏覽器無法永久儲存，關閉頁面後步驟卡會消失，請列印或匯出備份。</div>'}<div class="csm"><button class="p" data-a="new">新增步驟卡</button><button data-a="exp">匯出步驟卡備份</button><label class="csm"><span>匯入備份：</span><input type="file" accept=".json" data-a="imp"></label></div><div class="hint">照片只存在這個瀏覽器，請避免拍到服務對象的臉。</div>
+ ${L.length?L.map(s=>`<div class="card" data-id="${s.id}"><b>${E(s.title||'(未命名)')}</b> <span class="mu">${s.steps.length} 步</span><div class="csm"><button data-a="edit">編輯</button><button data-a="dup">複製</button><button data-a="del">刪除</button></div></div>`).join(''):'<div class="mu">尚無步驟卡。</div>'}`}
+const row=(s,i)=>`<div class="sr" data-i="${i}"><b>${i+1}</b><textarea data-f="t" placeholder="步驟說明(短句)">${E(s.t)}</textarea><input data-f="g" placeholder="指導語(選填)" value="${E(s.g||'')}"><select data-f="l">${LV.map(l=>`<option${l===s.l?' selected':''}>${l}</option>`).join('')}</select><div class="ph">${s.img?`<img src="${s.img}">`:'<span class="mu">貼上或選擇照片（可在此列按 Ctrl+V）</span>'}<br><input type="file" accept="image/*" data-f="p"></div><div class="csm"><button data-a="up">↑</button><button data-a="dn">↓</button><button data-a="rm">✕</button></div></div>`;
+function ed(){g('cardui').innerHTML=`<h1>編輯步驟卡</h1>${ref?`<details class="card"><summary>辭典參考（策略與做法）</summary><pre style="white-space:pre-wrap">${E(ref)}</pre></details>`:''}<label>任務名稱</label><input id="c-ti" value="${E(cur.title)}" placeholder="例如：洗手">${cur.steps.map(row).join('')}
+<div class="csm"><button data-a="add">＋ 新增步驟</button><button data-a="ai">AI 拆解步驟（選用）</button></div>
+${aiOpen?`<div class="card"><div class="mu">複製提示詞，貼到你使用的 AI，再把回覆貼回下方。</div><label>步驟數量</label><input id="c-n" value="5" style="width:80px"><div class="csm"><button data-a="cpai">複製提示詞</button></div><textarea id="c-ai" placeholder="貼上 AI 回覆（每行：1. 步驟｜指導語）"></textarea><div class="csm"><button data-a="apai">套用（會取代目前步驟，照片保留）</button></div></div>`:''}
+<div class="csm"><button class="p" data-a="save">儲存</button><button data-a="pv1">預覽／列印：流程圖</button><button data-a="pv2">預覽／列印：分步圖文卡</button><button data-a="back">返回清單</button></div>`}
+function prev(k){const S=cur.steps.filter(s=>s.t||s.img),im=s=>s.img?`<img src="${s.img}">`:'<div class="ie"></div>';
+ g('printarea').innerHTML=`<div class="pbar csm"><button class="p" onclick="window.print()">列印／存成 PDF</button><button id="c-cl">關閉預覽</button></div><h1>${E(cur.title)}</h1>`+(k===1?`<div class="fl">${S.map((s,i)=>`<div class="fs"><div class="n">${i+1}</div>${im(s)}<div class="t">${E(s.t)}</div></div>${i<S.length-1?'<div class="ar">➜</div>':''}`).join('')}</div>`:S.map((s,i)=>`<section class="pc"><div class="n">步驟 ${i+1} / ${S.length}</div>${im(s)}<div class="t">${E(s.t)}</div>${s.g?`<div class="gd">指導語：${E(s.g)}</div>`:''}<div class="lv">指導層級：${E(s.l)}</div></section>`).join(''));
+ g('printarea').hidden=false;g('cardui').hidden=true;g('c-cl').onclick=()=>{g('printarea').hidden=true;g('cardui').hidden=false}}
+const sync=()=>{if(cur&&g('c-ti'))cur.title=g('c-ti').value};
+const dl=(n,t)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download=n;a.click()};
+g('cardui').addEventListener('input',e=>{const r=e.target.closest('[data-i]'),f=e.target.dataset.f;if(r&&f&&f!=='p')cur.steps[+r.dataset.i][f]=e.target.value;sync()});
+g('cardui').addEventListener('change',async e=>{const t=e.target,r=t.closest('[data-i]');if(t.dataset.f==='p'&&r&&t.files[0]){sync();cur.steps[+r.dataset.i].img=await shrink(t.files[0]);ed()}
+ if(t.dataset.a==='imp'&&t.files[0]){try{const d=JSON.parse(await t.files[0].text());for(const s of d.sets)await put(s);list()}catch(x){alert('備份檔格式不正確')}}});
+g('cardui').addEventListener('paste',async e=>{const r=e.target.closest&&e.target.closest('[data-i]'),it=[...(e.clipboardData||{}).items||[]].find(x=>x.type.startsWith('image/'));if(r&&it){e.preventDefault();sync();cur.steps[+r.dataset.i].img=await shrink(it.getAsFile());ed()}});
+g('cardui').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||b.tagName==='INPUT')return;const a=b.dataset.a,r=b.closest('[data-i]'),i=r?+r.dataset.i:-1,c=b.closest('[data-id]'),id=c&&c.dataset.id;sync();const S=cur&&cur.steps;
+ if(a==='new'){cur=blank();ref='';aiOpen=false;ed()}else if(a==='edit'){cur=(await all()).find(s=>s.id===id);ref='';aiOpen=false;ed()}
+ else if(a==='dup'){const s=JSON.parse(JSON.stringify((await all()).find(x=>x.id===id)));s.id=uid();s.title+='（複製）';s.updated=Date.now();await put(s);list()}
+ else if(a==='del'){if(b.dataset.s){await del(id);list()}else{b.dataset.s=1;b.textContent='再按一次確定刪除'}}
+ else if(a==='exp'){dl('步驟卡備份-'+new Date().toLocaleDateString('sv')+'.json',JSON.stringify({sets:await all()}))}
+ else if(a==='add'){S.push({t:'',g:'',l:LV[1],img:''});ed()}else if(a==='rm'){S.splice(i,1);if(!S.length)S.push({t:'',g:'',l:LV[1],img:''});ed()}
+ else if(a==='up'&&i>0){[S[i-1],S[i]]=[S[i],S[i-1]];ed()}else if(a==='dn'&&i<S.length-1){[S[i+1],S[i]]=[S[i],S[i+1]];ed()}
+ else if(a==='ai'){aiOpen=!aiOpen;ed()}
+ else if(a==='cpai'){const t='你是特教工作分析助理。請把「'+(cur.title||'任務')+'」拆成'+(g('c-n').value||5)+'個步驟,每個步驟用一個短句,並提供一句給教學者的指導語。只輸出下列格式,每行一步,不要加其他文字:\n1. 步驟說明｜指導語\n2. 步驟說明｜指導語';try{await navigator.clipboard.writeText(t);alert('已複製提示詞')}catch(x){alert(t)}}
+ else if(a==='apai'){const L=g('c-ai').value.split(/\r?\n/).map(l=>l.match(/^\s*\d+[.、)]\s*(.+?)\s*(?:[｜|]\s*(.*))?$/)).filter(Boolean);if(!L.length)return alert('找不到步驟，請確認格式');cur.steps=L.map((m,k)=>({t:m[1].replace(/\*\*/g,''),g:(m[2]||'').replace(/\*\*/g,''),l:(S[k]||{}).l||LV[1],img:(S[k]||{}).img||''}));ed()}
+ else if(a==='save'){cur.updated=Date.now();await put(cur);alert('已儲存')}else if(a==='pv1')prev(1);else if(a==='pv2')prev(2);else if(a==='back')list()});
+window.cardSeed=(title,r)=>{cur=blank();cur.title=title;ref=r;aiOpen=false;seeding=true;go('cards');seeding=false;ed()};
+go('home');})();</script>
+<script>(()=>{const n=document.getElementById('topnav'),ih=()=>document.documentElement.style.setProperty('--ifh',(window.innerHeight-n.offsetHeight)+'px');addEventListener('resize',ih);addEventListener('orientationchange',ih);ih();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})})();</script>
+</body></html>
